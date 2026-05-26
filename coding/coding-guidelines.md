@@ -3,6 +3,19 @@ description: Coding Specifications. Maximum constraints applied strictly to ever
 alwaysApply: true
 ---
 
+# ⚠️ MANDATORY CHECKLIST — Execute BEFORE reporting task completion
+
+> **Every code change MUST complete ALL items below. Do NOT report "done" until verified.**
+
+- [ ] **Documentation Sync**: If any default value, config key, API path, page structure, or behavior changed → update README.md, docs/, and inline comments to match.
+- [ ] **Test Sync**: If any logic, default, or interface changed → update or add unit tests to cover the new behavior. Stale assertions (e.g., old default values) are non-compliant.
+- [ ] **Scan scope**: Check ALL files for references to the changed item. A grep/search is required, not optional.
+- [ ] **Comments explain 'Why'**: New or modified code has comments explaining the architectural reason or business 'why', not restating the syntax. Public method exceptions and idempotency constraints are documented.
+- [ ] **Traceable Fixes**: If this is a bug-fix or workaround → tag with the original Issue/Ticket ID and root-cause summary in the code comment.
+- [ ] **Testability**: New public business logic, domain rules, and state-transition paths have unit tests. Static deep dependencies and system times are decoupled for mocking.
+
+---
+
 # Coding Specifications
 
 ## 1. Architecture & Boundaries
@@ -30,10 +43,3 @@ alwaysApply: true
 * **Zero Hardcoding**: Externalize all environmental variables (DB/Service URLs), tuning parameters (pool size, timeouts), and business thresholds (rate limits). 
 * **Secrets Protection**: Production credentials, API keys, and cryptographic secrets must NEVER be stored as plaintext in application configuration files; they must be injected via Environment Variables or securely retrieved from a Configuration/Secret Manager.
 * **Startup Validation**: Validate all configuration values against their defined legal ranges and business constraints during initialization (e.g., numeric bounds, non-empty required strings, valid enum values). Fail-Fast immediately at startup with clear, actionable error messages if mandatory fields are missing or invalid.
-
-## 5. Documentation & Testability
-
-* **Focus on 'Why'**: Comments must explain the architectural reason or business 'why', not translate the code syntax. Document public method exceptions and idempotency constraints clearly.
-* **Traceable Fixes**: Any bug-fix or compatibility workaround must be tagged with the original Issue/Ticket tracking ID and root-cause summary.
-* **Documentation & Test Alignment**: Any code modification must keep associated documentation, inline comments, and test suites fully synchronized. Outdated reference materials or stale tests are non-compliant.
-* **Design for Testability**: Decouple static deep dependencies and system times to allow smooth mocking. Unit tests are mandatory for all public business logic, domain rules, and state-transition paths. For public HTTP interfaces, provide standard OpenAPI/AsyncAPI annotations or schema files as the authoritative machine-readable interface contract. Supplementary manual test-script files （e.g. curl commands） are encouraged as developer tooling aids.
