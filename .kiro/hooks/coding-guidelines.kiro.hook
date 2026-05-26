@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Mandatory Checklist Gate",
+  "description": "Before the agent stops replying, reminds it to execute the MANDATORY CHECKLIST: verify documentation sync, test sync, scan references, comments explain why, traceable fixes, and testability coverage.",
+  "version": "1",
+  "when": {
+    "type": "agentStop"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "STOP. Before finishing, execute the MANDATORY CHECKLIST from .kiro/steering/code-guidelines.md:\n1. Documentation Sync: grep for any references to changed values/paths in README.md, docs/, config.example.yaml\n2. Test Sync: check if new logic needs new tests or if existing test assertions are now stale\n3. Comments explain Why: verify new code has comments explaining the business reason\nDo NOT tell the user \"done\" until all items are verified. If any item fails, fix it now."
+  }
+}
